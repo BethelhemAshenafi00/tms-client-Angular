@@ -19,8 +19,17 @@ export class StudentDashboardComponent {
 
   earnedCredits = signal(45);
 
-  graduationStatus = computed(() =>
+graduationStatus = computed(() =>
     this.earnedCredits() >= 120 ? 'Eligible for Graduation' : 'In Progress',
+  );
+
+  initials = computed(() =>
+    this.studentName()
+      .split(' ')
+      .map(part => part.charAt(0))
+      .join('')
+      .slice(0, 2)
+      .toUpperCase(),
   );
 
   selectedCourse = signal<Course | null>(null);

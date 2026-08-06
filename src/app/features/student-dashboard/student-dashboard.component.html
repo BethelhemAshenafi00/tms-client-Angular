@@ -1,20 +1,38 @@
 <div class="dashboard">
-  <h1>Welcome, {{ studentName() }}</h1>
+  <header class="dashboard-header">
+    <div class="card profile-card">
+      <div class="avatar">{{ initials() }}</div>
+      <div class="profile-info">
+        <h1>Welcome, {{ studentName() }}</h1>
+        <p class="subtitle">Manage your enrollments and track progress</p>
+      </div>
+    </div>
 
-  <p>Credits Earned: {{ earnedCredits() }}</p>
+    <div class="stats">
+      <div class="card stat-card">
+        <span class="stat-label">Credits Earned</span>
+        <span class="stat-value">{{ earnedCredits() }}</span>
+      </div>
+      <div class="card stat-card" [class.ready]="graduationStatus() === 'Eligible for Graduation'">
+        <span class="stat-label">Graduation Status</span>
+        <span class="stat-value">{{ graduationStatus() }}</span>
+      </div>
+    </div>
 
-  <p>Graduation Status: {{ graduationStatus() }}</p>
-
-  <button (click)="registerForClass()">
-    Register for a Class (+3 credits)
-  </button>
+    <div class="card register-card">
+      <p>Add 3 more credits to your record.</p>
+      <button (click)="registerForClass()">
+        Register for a Class (+3 credits)
+      </button>
+    </div>
+  </header>
 
   <h2>Course Catalog</h2>
 
   @if (coursesResource.isLoading()) {
-    <div class="spinner">Fetching courses from the server...</div>
+    <div class="card state-card spinner">Fetching courses from the server...</div>
   } @else if (coursesResource.error()) {
-    <div class="error">
+    <div class="card state-card error">
       Could not load courses. Make sure your .NET API is running.
     </div>
   } @else {
@@ -25,7 +43,7 @@
           (enrollClicked)="handleEnroll($event)"
         />
       } @empty {
-        <div class="empty-state">
+        <div class="card state-card empty-state">
           <p>No courses are available this term.</p>
         </div>
       }
