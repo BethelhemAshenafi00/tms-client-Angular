@@ -1,218 +1,605 @@
-// Student Dashboard Styles
-$primary: #4f46e5;      // indigo-600
-$primary-dark: #4338ca; // indigo-700
-$accent: #06b6d4;       // teal-400
-$muted: #6b7280;        // gray-500
-$success: #16a34a;      // green-600
-$danger: #dc2626;       // red-600
+// =========================================
+// STUDENT DASHBOARD
+// =========================================
+
+$primary: #2563eb;
+$primary-dark: #1d4ed8;
+$accent: #0ea5e9;
+
+$muted: #64748b;
+$text: #0f172a;
+$text-soft: #475569;
+
+$success: #16a34a;
+$success-light: #f0fdf4;
+
+$warning: #d97706;
+$warning-light: #fffbeb;
+
+$danger: #dc2626;
+$danger-light: #fef2f2;
+
 $surface: #ffffff;
-$shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
-$radius: 14px;
+$background: #f8fafc;
+
+$border: #e2e8f0;
+
+$shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+
+$shadow-hover: 0 15px 35px rgba(15, 23, 42, 0.1);
+
+$radius: 18px;
+
+// =========================================
+// PAGE
+// =========================================
 
 :host {
-	display: block;
-	padding: 2rem;
-	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-	color: #111827;
-	background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  display: block;
+
+  min-height: 100vh;
+
+  padding: 2rem;
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+
+  color: $text;
+
+  background:
+    radial-gradient(circle at 5% 5%, rgba(37, 99, 235, 0.06), transparent 28%),
+    radial-gradient(
+      circle at 95% 95%,
+      rgba(14, 165, 233, 0.06),
+      transparent 28%
+    ),
+    $background;
 }
+
+// =========================================
+// MAIN DASHBOARD
+// =========================================
 
 .dashboard {
-	max-width: 1200px;
-	margin: 0 auto;
+  width: min(100%, 1200px);
 
-	h2 {
-		margin: 2rem 0 1rem;
-		font-size: 1.25rem;
-		font-weight: 700;
-		color: $primary-dark;
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-
-		&::after {
-			content: '';
-			flex: 1;
-			height: 2px;
-			border-radius: 2px;
-			background: linear-gradient(90deg, rgba(79, 70, 229, 0.25), transparent);
-		}
-	}
+  margin: 0 auto;
 }
 
-// Reusable card surface (removes repetition across all cards)
+// =========================================
+// SECTION TITLE
+// =========================================
+
+.dashboard h2 {
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.75rem;
+
+  margin: 2rem 0 1rem;
+
+  color: $text;
+
+  font-size: 1.25rem;
+
+  font-weight: 800;
+
+  letter-spacing: -0.02em;
+}
+
+.dashboard h2::after {
+  content: "";
+
+  flex: 1;
+
+  height: 1px;
+
+  background: linear-gradient(90deg, $border, transparent);
+}
+
+// =========================================
+// REUSABLE CARD
+// =========================================
+
 .card {
-	background: $surface;
-	border: 1px solid rgba(16, 24, 40, 0.06);
-	border-radius: $radius;
-	box-shadow: $shadow;
-	padding: 1.25rem;
+  position: relative;
+
+  background: $surface;
+
+  border: 1px solid $border;
+
+  border-radius: $radius;
+
+  box-shadow: $shadow;
+
+  padding: 1.25rem;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
-// Header with profile + stats + register cards
-.dashboard-header {
-	display: grid;
-	grid-template-columns: 1fr auto auto;
-	gap: 1.25rem;
-	align-items: stretch;
+.card:hover {
+  border-color: #cbd5e1;
+
+  box-shadow: $shadow-hover;
 }
+
+// =========================================
+// DASHBOARD HEADER
+// =========================================
+
+.dashboard-header {
+  display: grid;
+
+  grid-template-columns:
+    minmax(260px, 1fr)
+    auto;
+
+  gap: 1rem;
+
+  align-items: stretch;
+}
+
+// =========================================
+// PROFILE CARD
+// =========================================
 
 .profile-card {
-	display: flex;
-	align-items: center;
-	gap: 1rem;
+  display: flex;
 
-	.avatar {
-		width: 56px;
-		height: 56px;
-		flex: 0 0 auto;
-		border-radius: 999px;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-weight: 700;
-		font-size: 1.1rem;
-		color: #fff;
-		background: linear-gradient(135deg, $primary, $accent);
-		box-shadow: 0 8px 18px rgba(79, 70, 229, 0.3);
-	}
+  align-items: center;
 
-	.profile-info {
-		h1 {
-			margin: 0;
-			font-size: 1.3rem;
-			font-weight: 800;
-			background: linear-gradient(120deg, $primary, $accent);
-			-webkit-background-clip: text;
-			background-clip: text;
-			color: transparent;
-		}
+  gap: 1rem;
 
-		.subtitle {
-			margin: 0.25rem 0 0;
-			color: $muted;
-			font-size: 0.9rem;
-		}
-	}
+  min-height: 110px;
 }
+
+// =========================================
+// AVATAR
+// =========================================
+
+.profile-card .avatar {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  flex-shrink: 0;
+
+  border-radius: 16px;
+
+  color: #ffffff;
+
+  background: linear-gradient(135deg, $primary, $accent);
+
+  font-size: 1.1rem;
+
+  font-weight: 800;
+
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.22);
+}
+
+// =========================================
+// PROFILE INFO
+// =========================================
+
+.profile-info h1 {
+  margin: 0;
+
+  color: $text;
+
+  font-size: 1.35rem;
+
+  font-weight: 800;
+
+  letter-spacing: -0.025em;
+}
+
+.profile-info .subtitle {
+  margin: 0.35rem 0 0;
+
+  color: $muted;
+
+  font-size: 0.88rem;
+}
+
+// =========================================
+// STAT CARDS
+// =========================================
 
 .stats {
-	display: flex;
-	gap: 1.25rem;
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(145px, 1fr));
+
+  gap: 1rem;
 }
+
+// =========================================
+// INDIVIDUAL STAT
+// =========================================
 
 .stat-card {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 0.35rem;
-	min-width: 160px;
+  position: relative;
 
-	.stat-label {
-		color: $muted;
-		font-size: 0.8rem;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-	}
+  display: flex;
 
-	.stat-value {
-		font-size: 1.1rem;
-		font-weight: 700;
-		color: $primary;
-	}
+  flex-direction: column;
 
-	&.ready {
-		border-color: rgba(22, 163, 74, 0.3);
-		.stat-value { color: $success; }
-	}
+  justify-content: center;
+
+  min-width: 145px;
+
+  overflow: hidden;
 }
+
+// Accent line
+
+.stat-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  height: 3px;
+
+  background: linear-gradient(90deg, $primary, $accent);
+}
+
+// =========================================
+// STAT LABEL
+// =========================================
+
+.stat-label {
+  color: $muted;
+
+  font-size: 0.72rem;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.05em;
+}
+
+// =========================================
+// STAT VALUE
+// =========================================
+
+.stat-value {
+  margin-top: 0.35rem;
+
+  color: $primary;
+
+  font-size: 1.45rem;
+
+  line-height: 1.2;
+
+  font-weight: 800;
+
+  letter-spacing: -0.03em;
+}
+
+// =========================================
+// PENDING ENROLLMENTS
+// =========================================
+
+.stat-card.pending {
+  border-color: #fde68a;
+
+  background: linear-gradient(145deg, #ffffff, #fffbeb);
+}
+
+.stat-card.pending::before {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.stat-card.pending .stat-value {
+  color: $warning;
+}
+
+// =========================================
+// APPROVED / READY
+// =========================================
+
+.stat-card.ready {
+  border-color: #bbf7d0;
+
+  background: linear-gradient(145deg, #ffffff, #f0fdf4);
+}
+
+.stat-card.ready::before {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+}
+
+.stat-card.ready .stat-value {
+  color: $success;
+}
+
+// =========================================
+// REGISTER CARD
+// =========================================
 
 .register-card {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 0.75rem;
-	max-width: 260px;
+  display: flex;
 
-	p {
-		margin: 0;
-		color: $muted;
-		font-size: 0.85rem;
-	}
+  flex-direction: column;
 
-	button {
-		padding: 0.7rem 1.2rem;
-		border: none;
-		border-radius: 10px;
-		cursor: pointer;
-		font-weight: 600;
-		color: #fff;
-		background: linear-gradient(135deg, $primary, $accent);
-		box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
-		transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  justify-content: center;
 
-		&:hover {
-			transform: translateY(-2px);
-			box-shadow: 0 14px 30px rgba(79, 70, 229, 0.36);
-			filter: brightness(1.05);
-		}
+  gap: 0.75rem;
 
-		&:active { transform: translateY(0); }
-	}
+  margin-top: 1rem;
+
+  background: linear-gradient(135deg, #ffffff, #f8fbff);
 }
 
-// Course grid
+.register-card p {
+  margin: 0;
+
+  color: $text-soft;
+
+  font-size: 0.85rem;
+
+  line-height: 1.5;
+}
+
+// =========================================
+// REGISTER BUTTON
+// =========================================
+
+.register-card button {
+  min-height: 44px;
+
+  padding: 0.7rem 1.2rem;
+
+  border: none;
+
+  border-radius: 11px;
+
+  color: #ffffff;
+
+  background: linear-gradient(135deg, $primary, $accent);
+
+  font-size: 0.85rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.register-card button:hover {
+  transform: translateY(-2px);
+
+  filter: brightness(1.04);
+
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+}
+
+.register-card button:active {
+  transform: translateY(0);
+}
+
+// =========================================
+// COURSE GRID
+// =========================================
+
 .grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-	gap: 1.25rem;
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+
+  gap: 1.25rem;
 }
 
-// Loading / error / empty states reuse the card surface
+// =========================================
+// STATE CARD
+// =========================================
+
 .state-card {
-	text-align: center;
-	color: $muted;
-	font-size: 0.95rem;
-	padding: 2rem;
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 140px;
+
+  padding: 2rem;
+
+  color: $muted;
+
+  background: $surface;
+
+  border: 1px solid $border;
+
+  border-radius: $radius;
+
+  text-align: center;
+
+  font-size: 0.9rem;
 }
 
-.error {
-	color: $danger;
-	border-color: rgba(220, 38, 38, 0.3);
+// =========================================
+// LOADING
+// =========================================
+
+.state-card.spinner {
+  color: $primary;
+
+  background: linear-gradient(135deg, #ffffff, #f8fbff);
 }
+
+// =========================================
+// ERROR
+// =========================================
+
+.state-card.error {
+  color: $danger;
+
+  background: $danger-light;
+
+  border-color: #fecaca;
+}
+
+// =========================================
+// EMPTY STATE
+// =========================================
 
 .empty-state {
-	grid-column: 1 / -1;
+  grid-column: 1 / -1;
+
+  min-height: 180px;
 }
+
+// =========================================
+// ENROLLMENT SELECTION
+// =========================================
 
 .selection-hint {
-	margin-top: 1.5rem;
-	padding: 0.85rem 1.1rem;
-	border-radius: 10px;
-	font-size: 0.9rem;
-	background: rgba(6, 182, 212, 0.08);
-	border: 1px solid rgba(6, 182, 212, 0.25);
-	color: $muted;
+  display: flex;
 
-	strong {
-		color: $accent;
-		font-weight: 700;
-	}
+  align-items: center;
+
+  gap: 0.5rem;
+
+  margin-top: 1.25rem;
+
+  padding: 1rem 1.15rem;
+
+  color: $text-soft;
+
+  background: #f0f9ff;
+
+  border: 1px solid #bae6fd;
+
+  border-radius: 13px;
+
+  font-size: 0.85rem;
+
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.05);
 }
 
-@media (max-width: 900px) {
-	.dashboard-header {
-		grid-template-columns: 1fr;
-	}
+.selection-hint strong {
+  color: $primary;
 
-	.register-card { max-width: none; }
+  font-weight: 800;
 }
 
-@media (max-width: 600px) {
-	:host { padding: 1.25rem; }
-	.profile-card { flex-direction: column; text-align: center; }
-	.stats { flex-direction: column; }
-	.stat-card { min-width: 0; }
-	.grid { grid-template-columns: 1fr; }
+// =========================================
+// RESPONSIVE — TABLET
+// =========================================
+
+@media (max-width: 1000px) {
+  .dashboard-header {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .register-card {
+    margin-top: 0;
+  }
+}
+
+// =========================================
+// RESPONSIVE — MOBILE
+// =========================================
+
+@media (max-width: 700px) {
+  :host {
+    padding: 1rem;
+  }
+
+  .dashboard-header {
+    gap: 0.75rem;
+  }
+
+  .profile-card {
+    min-height: auto;
+
+    padding: 1rem;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 0.75rem;
+  }
+
+  .stat-card {
+    min-width: 0;
+
+    padding: 1rem;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+// =========================================
+// SMALL MOBILE
+// =========================================
+
+@media (max-width: 450px) {
+  .profile-card {
+    align-items: flex-start;
+  }
+
+  .profile-card .avatar {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 13px;
+  }
+
+  .profile-info h1 {
+    font-size: 1.1rem;
+  }
+
+  .profile-info .subtitle {
+    font-size: 0.78rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    min-height: 90px;
+  }
+
+  .dashboard h2 {
+    font-size: 1.1rem;
+  }
 }

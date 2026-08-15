@@ -18,7 +18,10 @@
         <span class="stat-value">{{ graduationStatus() }}</span>
       </div>
     </div>
-
+    <div class="card stat-card">
+  <span class="stat-label">Pending Enrollments</span>
+  <span class="stat-value">{{ pendingCount() }}</span>
+</div>
     <div class="card register-card">
       <p>Add 3 more credits to your record.</p>
       <button (click)="registerForClass()">

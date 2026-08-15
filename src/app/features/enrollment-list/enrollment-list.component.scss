@@ -1,78 +1,395 @@
-table {
+:host {
+  display: block;
   width: 100%;
 }
 
-.status-badge {
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
 }
+
+/* =========================================
+   TABLE HEADER
+========================================= */
+
+thead {
+  background: #f8fafc;
+}
+
+th {
+  padding: 1rem 1.1rem;
+
+  color: #475569;
+
+  font-size: 0.75rem;
+  font-weight: 750;
+
+  text-align: left;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.04em;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  white-space: nowrap;
+}
+
+/* =========================================
+   TABLE BODY
+========================================= */
+
+td {
+  padding: 1rem 1.1rem;
+
+  color: #334155;
+
+  font-size: 0.88rem;
+
+  border-bottom: 1px solid #f1f5f9;
+
+  vertical-align: middle;
+}
+
+tbody tr {
+  background: #ffffff;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #f8fbff;
+
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================
+   FIRST COLUMN
+========================================= */
+
+td:first-child {
+  color: #0f172a;
+
+  font-weight: 700;
+}
+
+/* =========================================
+   STATUS BADGE
+========================================= */
+
+.status-badge {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 82px;
+
+  padding: 0.35rem 0.75rem;
+
+  border-radius: 999px;
+
+  font-size: 0.72rem;
+
+  font-weight: 750;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.025em;
+
+  border: 1px solid transparent;
+}
+
+/* Small status dot */
+
+.status-badge::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  margin-right: 0.45rem;
+
+  border-radius: 50%;
+}
+
+/* =========================================
+   APPROVED
+========================================= */
 
 .status-badge.approved {
-  background: #065f46;
-  color: #a7f3d0;
+  background: #ecfdf5;
+
+  color: #047857;
+
+  border-color: #a7f3d0;
 }
+
+.status-badge.approved::before {
+  background: #10b981;
+}
+
+/* =========================================
+   PENDING
+========================================= */
 
 .status-badge.pending {
-  background: #78350f;
-  color: #fde68a;
+  background: #fffbeb;
+
+  color: #b45309;
+
+  border-color: #fde68a;
 }
+
+.status-badge.pending::before {
+  background: #f59e0b;
+
+  animation: pulse 1.8s infinite;
+}
+
+/* =========================================
+   REJECTED
+========================================= */
 
 .status-badge.rejected {
-  background: #7f1d1d;
-  color: #fca5a5;
+  background: #fef2f2;
+
+  color: #dc2626;
+
+  border-color: #fecaca;
 }
 
+.status-badge.rejected::before {
+  background: #ef4444;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
 button {
-  padding: 0.4rem 1rem;
-  border: none;
-  border-radius: 6px;
-  background: #4f46e5;
-  color: white;
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 36px;
+
+  padding: 0.45rem 0.9rem;
+
+  border: 1px solid #bfdbfe;
+
+  border-radius: 9px;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
   cursor: pointer;
-  font-size: 0.85rem;
+
+  font-family: inherit;
+
+  font-size: 0.8rem;
+
+  font-weight: 700;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 button:hover {
-  background: #4338ca;
+  background: #2563eb;
+
+  border-color: #2563eb;
+
+  color: #ffffff;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.18);
 }
+
+button:active {
+  transform: translateY(0);
+
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+/* =========================================
+   ERROR
+========================================= */
 
 .error {
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.5rem;
+
+  margin-top: 0.75rem;
+
+  padding: 0.75rem 1rem;
+
+  border: 1px solid #fecaca;
+
+  border-radius: 10px;
+
+  background: #fef2f2;
+
   color: #dc2626;
+
+  font-size: 0.82rem;
+
+  font-weight: 600;
 }
-table {
-width: 100%;
+
+.error::before {
+  content: "!";
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #fee2e2;
+
+  color: #dc2626;
+
+  font-size: 0.7rem;
+
+  font-weight: 800;
 }
-.status-badge {
-padding: 0.25rem 0.75rem;
-border-radius: 12px;
-font-size: 0.8rem;
-font-weight: 600;
-text-transform: uppercase;
+
+/* =========================================
+   EMPTY TABLE
+========================================= */
+
+.empty-state {
+  padding: 3rem 1rem;
+
+  text-align: center;
+
+  color: #64748b;
+
+  font-size: 0.9rem;
 }
-.status-badge.approved {
-background: #065f46;
-color: #a7f3d0;
+
+.empty-state::before {
+  content: "📋";
+
+  display: block;
+
+  margin-bottom: 0.7rem;
+
+  font-size: 2rem;
 }
-.status-badge.pending {
-background: #78350f;
-color: #fde68a;
+
+/* =========================================
+   LOADING
+========================================= */
+
+.loading {
+  padding: 2rem;
+
+  text-align: center;
+
+  color: #64748b;
+
+  font-size: 0.9rem;
 }
-.status-badge.rejected {
-background: #7f1d1d;
-color: #fca5a5;
+
+/* =========================================
+   PENDING ANIMATION
+========================================= */
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+
+    transform: scale(0.8);
+  }
 }
-button {
-padding: 0.4rem 1rem;
-border: none;
-border-radius: 6px;
-background: #4f46e5;
-color: white;
-cursor: pointer;
-font-size: 0.85rem;
-}
-button:hover {
-background: #4338ca;
+
+/* =========================================
+   RESPONSIVE TABLE
+========================================= */
+
+@media (max-width: 768px) {
+  table {
+    display: block;
+
+    overflow-x: auto;
+
+    white-space: nowrap;
+
+    border-radius: 12px;
+  }
+
+  th,
+  td {
+    padding: 0.8rem;
+
+    font-size: 0.8rem;
+  }
+
+  .status-badge {
+    min-width: 72px;
+
+    padding: 0.3rem 0.6rem;
+
+    font-size: 0.68rem;
+  }
+
+  button {
+    min-height: 34px;
+
+    padding: 0.4rem 0.7rem;
+
+    font-size: 0.75rem;
+  }
 }
