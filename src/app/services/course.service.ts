@@ -1,28 +1,23 @@
+// src/app/services/course.service.ts
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { Course, CourseDetail, PagedResponse } from '../models/course.model';
+import { environment } from '../../environments/environment';
+import { Course, PagedResponse } from '../models/course.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CourseService {
   private http = inject(HttpClient);
+  private readonly base = `${environment.apiUrl}/courses`;
 
-  private baseUrl = 'http://localhost:5000/api/courses';
-
-  getAll(page = 1, pageSize = 50) {
+  getAll(): Observable<Course[]> {
     return this.http
-      .get<PagedResponse<Course>>(this.baseUrl, {
-        params: {
-          page,
-          pageSize,
-        },
+      .get<PagedResponse<Course>>(this.base, {
+        params: { page: '1', pageSize: '50' },
       })
       .pipe(map((response) => response.items));
-  }
-
-  getById(id: number) {
-    return this.http.get<CourseDetail>(`${this.baseUrl}/${id}`);
   }
 }
