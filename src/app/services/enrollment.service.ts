@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Enrollment } from '../models/enrollment.model';
 
@@ -9,11 +9,9 @@ import { Enrollment } from '../models/enrollment.model';
 export class EnrollmentService {
   private http = inject(HttpClient);
 
-  private baseUrl = 'http://localhost:5000/api/v1';
+  private baseUrl = '/api/v1';
 
-  // =========================
-  // CREATE ENROLLMENT
-  // =========================
+  // CREATE
   create(
     courseId: number,
     request: { studentId: number },
@@ -24,19 +22,28 @@ export class EnrollmentService {
     );
   }
 
-  // =========================
-  // GET ENROLLMENTS BY COURSE
-  // =========================
-  getByCourse(courseId: number): Observable<Enrollment[]> {
+  // GET ENROLLMENTS FOR COURSE
+  getByCourse(
+    courseId: number,
+    status?: 'Pending' | 'Approved' | 'Rejected',
+  ): Observable<Enrollment[]> {
+    let params = new HttpParams();
+
+    if (status) {
+      params = params.set('status', status);
+    }
+
     return this.http.get<Enrollment[]>(
       `${this.baseUrl}/courses/${courseId}/enrollments`,
+      { params },
     );
   }
 
-  // =========================
-  // APPROVE ENROLLMENT
-  // =========================
-  approve(courseId: number, enrollmentId: string): Observable<Enrollment> {
+  // APPROVE
+  approveEnrollment(
+    courseId: number,
+    enrollmentId: number,
+  ): Observable<Enrollment> {
     return this.http.post<Enrollment>(
       `${this.baseUrl}/courses/${courseId}/enrollments/${enrollmentId}/approve`,
       {},

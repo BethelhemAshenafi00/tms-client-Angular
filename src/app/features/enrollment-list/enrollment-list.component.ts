@@ -19,7 +19,7 @@ import { Enrollment } from '../../models/enrollment.model';
 export class EnrollmentListComponent {
   store = inject(EnrollmentStore);
 
-  courseId = 14;
+  courseId = 10;
 
   displayedColumns = ['studentName', 'courseName', 'status', 'actions'];
 

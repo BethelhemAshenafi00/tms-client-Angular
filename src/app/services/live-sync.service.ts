@@ -5,7 +5,7 @@ import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
 import { Subject } from 'rxjs';
 
 export interface EnrollmentStatusEvent {
-  id: string;
+  id: number;
   status: 'Pending' | 'Approved' | 'Rejected';
 }
 
@@ -40,7 +40,7 @@ export class LiveSyncService {
     this.connection.on(
       'ReceiveEnrollmentStatusUpdated',
       (enrollmentId: string, status: 'Pending' | 'Approved' | 'Rejected') => {
-        this.eventsSubject.next({ id: enrollmentId, status });
+        this.eventsSubject.next({ id: Number(enrollmentId), status });
       },
     );
 

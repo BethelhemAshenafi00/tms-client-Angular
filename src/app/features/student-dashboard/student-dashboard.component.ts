@@ -1,9 +1,4 @@
-import {
-  Component,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 
 import { rxResource } from '@angular/core/rxjs-interop';
 
@@ -40,9 +35,7 @@ export class StudentDashboardComponent {
   earnedCredits = signal(45);
 
   graduationStatus = computed(() =>
-    this.earnedCredits() >= 120
-      ? 'Eligible for Graduation'
-      : 'In Progress',
+    this.earnedCredits() >= 120 ? 'Eligible for Graduation' : 'In Progress',
   );
 
   initials = computed(() =>
@@ -58,23 +51,19 @@ export class StudentDashboardComponent {
   // PENDING ENROLLMENTS
   // =========================
   pendingEnrollments = computed(() =>
-    (
-      this.enrollmentStore.entities() as Array<{
-        studentId: number;
-        status: string;
-      }>
-    ).filter(
-      (enrollment) =>
-        enrollment.studentId === this.studentId() &&
-        enrollment.status === 'Pending',
-    ),
+    this.enrollmentStore
+      .entities()
+      .filter(
+        (enrollment) =>
+          enrollment.studentId === this.studentId() &&
+          enrollment.status === 'Pending',
+      ),
   );
 
-  pendingCount = computed(() =>
-    this.enrollmentStore.entities().filter(
-      (enrollment) => enrollment.status === 'Pending'
-    ).length
-  );
+  // =========================
+  // PENDING COUNT
+  // =========================
+  pendingCount = computed(() => this.pendingEnrollments().length);
 
   // =========================
   // COURSE SELECTION
@@ -82,9 +71,7 @@ export class StudentDashboardComponent {
   selectedCourse = signal<Course | null>(null);
 
   registerForClass() {
-    this.earnedCredits.update(
-      (value) => value + 3,
-    );
+    this.earnedCredits.update((value) => value + 3);
   }
 
   // =========================
@@ -100,9 +87,6 @@ export class StudentDashboardComponent {
   handleEnroll(course: Course) {
     this.selectedCourse.set(course);
 
-    console.log(
-      'Enrollment requested for course:',
-      course,
-    );
+    console.log('Enrollment requested for course:', course);
   }
 }

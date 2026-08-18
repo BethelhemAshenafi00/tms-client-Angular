@@ -1,9 +1,13 @@
 export interface Enrollment {
-    id: string;
+    id: number;
     studentId: number;
     studentName: string;
     courseId: number;
     courseName: string;
     status: 'Pending' | 'Approved' | 'Rejected';
     enrolledAt: string; 
+}
+export interface CreateEnrollmentRequest {
+  studentId: number;
+  courseId: number;
 }
