@@ -19,4 +19,9 @@ export class CourseService {
       })
       .pipe(map((response) => response.items));
   }
+  delete(id: number): Observable<void> {
+  return this.http.delete<void>(
+    `${this.base}/${id}`
+  );
+}
 }
