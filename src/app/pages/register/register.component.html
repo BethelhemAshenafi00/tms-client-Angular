@@ -1,0 +1,153 @@
+<div class="register-page">
+  <div class="register-card">
+    <div class="register-header">
+      <h1>Create Account</h1>
+
+      <p>Create your TMS account to get started.</p>
+    </div>
+
+    @if (successMessage) {
+      <div class="success-message">
+        {{ successMessage }}
+      </div>
+    }
+
+    @if (errorMessages.length > 0) {
+      <div class="error-message">
+        <strong> Registration failed </strong>
+
+        <ul>
+          @for (error of errorMessages; track error) {
+            <li>
+              {{ error }}
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <!-- FIRST NAME -->
+
+      <div class="form-group">
+        <label for="firstName"> First Name </label>
+
+        <input
+          id="firstName"
+          type="text"
+          formControlName="firstName"
+          placeholder="Enter your first name"
+        />
+
+        @if (firstName.invalid && firstName.touched) {
+          <small class="field-error">
+            @if (firstName.errors?.["required"]) {
+              First name is required.
+            }
+
+            @if (firstName.errors?.["minlength"]) {
+              First name must contain at least 2 characters.
+            }
+          </small>
+        }
+      </div>
+
+      <!-- LAST NAME -->
+
+      <div class="form-group">
+        <label for="lastName"> Last Name </label>
+
+        <input
+          id="lastName"
+          type="text"
+          formControlName="lastName"
+          placeholder="Enter your last name"
+        />
+
+        @if (lastName.invalid && lastName.touched) {
+          <small class="field-error">
+            @if (lastName.errors?.["required"]) {
+              Last name is required.
+            }
+
+            @if (lastName.errors?.["minlength"]) {
+              Last name must contain at least 2 characters.
+            }
+          </small>
+        }
+      </div>
+
+      <!-- EMAIL -->
+
+      <div class="form-group">
+        <label for="email"> Email </label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="name@example.com"
+        />
+
+        @if (email.invalid && email.touched) {
+          <small class="field-error">
+            @if (email.errors?.["required"]) {
+              Email is required.
+            }
+
+            @if (email.errors?.["email"]) {
+              Please enter a valid email address.
+            }
+          </small>
+        }
+      </div>
+
+      <!-- PASSWORD -->
+
+      <div class="form-group">
+        <label for="password"> Password </label>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Create a strong password"
+        />
+
+        <small class="password-hint">
+          Minimum 12 characters, including uppercase, number, and special
+          character.
+        </small>
+
+        @if (password.invalid && password.touched) {
+          <small class="field-error">
+            Password must contain at least 12 characters, one uppercase letter,
+            one number, and one special character.
+          </small>
+        }
+      </div>
+
+      <!-- ROLE -->
+
+      <div class="form-group">
+        <label for="role"> Role </label>
+
+        <select id="role" formControlName="role">
+          <option value="Student">Student</option>
+
+          <option value="Instructor">Instructor</option>
+        </select>
+      </div>
+
+      <!-- SUBMIT -->
+
+      <button type="submit" [disabled]="registerForm.invalid || isSubmitting">
+        @if (isSubmitting) {
+          Creating Account...
+        } @else {
+          Create Account
+        }
+      </button>
+    </form>
+  </div>
+</div>
