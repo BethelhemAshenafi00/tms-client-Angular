@@ -3,14 +3,16 @@ import { inject } from '@angular/core';
 import { patchState, signalStore, withMethods, withState } from '@ngrx/signals';
 
 import {
+  addEntity,
   removeEntity,
   setAllEntities,
+  updateEntity,
   withEntities,
 } from '@ngrx/signals/entities';
 
 import { catchError, EMPTY } from 'rxjs';
 
-import { Course } from '../models/course.model';
+import { Course, CreateCourseRequest } from '../models/course.model';
 import { CourseService } from '../services/course.service';
 
 export const CourseStore = signalStore(
@@ -91,6 +93,48 @@ export const CourseStore = signalStore(
           }),
         )
         .subscribe();
+    },
+
+    // =========================
+    // CREATE COURSE
+    // POST /api/v1/courses
+    // =========================
+    createCourse(newCourse: CreateCourseRequest, callback?: (err?: any) => void) {
+      patchState(store, { isLoading: true, error: null });
+      svc.create(newCourse).subscribe({
+        next: (created) => {
+          patchState(store, addEntity(created), { isLoading: false });
+          if (callback) callback();
+        },
+        error: (err) => {
+          console.error('Failed to create course:', err);
+          patchState(store, {
+            isLoading: false,
+            error: err?.error?.detail ?? err?.message ?? 'Failed to create course.',
+          });
+          if (callback) callback(err);
+        },
+      });
+    },
+
+    // =========================
+    // ASSIGN INSTRUCTOR
+    // PUT /api/v1/courses/{id}/instructor
+    // =========================
+    assignInstructor(courseId: number, instructorName: string, callback?: (err?: any) => void) {
+      // Optimistic update
+      patchState(store, updateEntity({ id: courseId, changes: { instructorName } }));
+
+      svc.assignInstructor(courseId, instructorName).subscribe({
+        next: (updated) => {
+          patchState(store, updateEntity({ id: courseId, changes: updated }));
+          if (callback) callback();
+        },
+        error: (err) => {
+          console.error('Failed to assign instructor:', err);
+          if (callback) callback(err);
+        },
+      });
     },
 
     // =========================

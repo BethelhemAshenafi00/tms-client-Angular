@@ -1,0 +1,27 @@
+<header class="app-header">
+  <div class="brand">
+    <a routerLink="/">TMS</a>
+  </div>
+
+  <nav>
+    @if (authService.currentUser(); as user) {
+      <span class="welcome"> Welcome, {{ user.displayName }} </span>
+
+      @if (user.role === "Student" || user.role === "Admin") {
+        <a routerLink="/dashboard">Dashboard</a>
+      }
+
+      @if (user.role === "Instructor" || user.role === "Admin") {
+        <a routerLink="/instructor-dashboard">Instructor</a>
+      }
+
+      @if (user.role === "Admin") {
+        <a routerLink="/admin">Admin</a>
+      }
+
+      <button type="button" class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+    }
+  </nav>
+</header>

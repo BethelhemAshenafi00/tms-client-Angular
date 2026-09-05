@@ -1,43 +1,616 @@
-<div class="dashboard-header">
-  <h1>Instructor Command Center</h1>
-
-  @if (store.isLoading()) {
-  <p>Loading enrollments...</p>
-  } @if (store.error()) {
-  <p class="error">{{ store.error() }}</p>
-  }
-
-  <div class="kpi-row">
-    <div class="kpi-card">
-      <span class="kpi-value"> {{ store.entities().length }} </span>
-
-      <span class="kpi-label"> Total Enrollments </span>
+<div class="dashboard-layout">
+  <!-- =====================================
+       SIDEBAR MENU
+  ====================================== -->
+  <aside class="sidebar">
+    <!-- BRAND -->
+    <div class="sidebar-brand">
+      <div class="brand-icon">T</div>
+      <div>
+        <h2>TMS</h2>
+        <span>Instructor Portal</span>
+      </div>
     </div>
 
-    <div class="kpi-card pending">
-      <span class="kpi-value"> {{ store.pendingCount() }} </span>
-
-      <span class="kpi-label"> Pending Approval </span>
+    <!-- LOGGED-IN INSTRUCTOR -->
+    <div class="sidebar-user">
+      <div class="user-avatar">
+        {{ initials() }}
+      </div>
+      <div class="user-info">
+        <strong>{{ instructorName() }}</strong>
+        <span>Instructor</span>
+      </div>
     </div>
-  </div>
-</div>
 
-<div class="chart-section">
-  @defer (on viewport; prefetch on idle) {
+    <!-- SIDEBAR NAVIGATION MENU -->
+    <nav class="sidebar-nav">
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeTab() === 'overview'"
+        (click)="setTab('overview')"
+      >
+        <span class="nav-icon">⌂</span>
+        <span>Overview</span>
+      </button>
 
-  <tms-analytics-chart [data]="store.entities()" />
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeTab() === 'students'"
+        (click)="setTab('students')"
+      >
+        <span class="nav-icon">👥</span>
+        <span>Student Enrollments</span>
+        @if (pendingCount() > 0) {
+          <span class="nav-badge">{{ pendingCount() }}</span>
+        }
+      </button>
 
-  } @placeholder {
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeTab() === 'grades'"
+        (click)="setTab('grades')"
+      >
+        <span class="nav-icon">📝</span>
+        <span>Grade Submission</span>
+      </button>
 
-  <div class="skeleton-chart">Scroll down to view analytics...</div>
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeTab() === 'analytics'"
+        (click)="setTab('analytics')"
+      >
+        <span class="nav-icon">📊</span>
+        <span>Course Analytics</span>
+      </button>
 
-  } @loading (minimum 500ms) {
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeTab() === 'assessments'"
+        (click)="setTab('assessments')"
+      >
+        <span class="nav-icon">📝</span>
+        <span>Assessments</span>
+        @if (assessmentStore.entities().length > 0) {
+          <span class="nav-badge">{{ assessmentStore.entities().length }}</span>
+        }
+      </button>
+    </nav>
 
-  <div class="spinner">Downloading chart engine...</div>
+    <!-- SIDEBAR FOOTER -->
+    <div class="sidebar-footer">
+      <button type="button" class="logout-button" (click)="logout()">
+        <span class="nav-icon">↪</span>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
 
-  } @error {
+  <!-- =====================================
+       MAIN DASHBOARD PANEL CONTENT
+  ====================================== -->
+  <main class="main-content">
+    <!-- TOP BAR WITH COURSE SELECTOR -->
+    <header class="topbar">
+      <div>
+        <h1>
+          @switch (activeTab()) {
+            @case ('overview') { Dashboard Overview }
+            @case ('students') { Student Enrollments }
+            @case ('grades') { Grade Submission Center }
+            @case ('analytics') { Course Analytics }
+            @case ('assessments') { Assessment Manager }
+          }
+        </h1>
+        <p>Manage course rosters, approve student requests, and record final grades.</p>
+      </div>
 
-  <p class="error">Failed to load chart. Check your connection.</p>
+      <div class="topbar-controls">
+        <div class="course-picker">
+          <label for="top-course-select">Active Course:</label>
+          <select
+            id="top-course-select"
+            [value]="selectedCourseId()"
+            (change)="selectCourseFromEvent($event)"
+            class="course-select"
+          >
+            @for (course of courseStore.entities(); track course.id) {
+              <option [value]="course.id">
+                {{ course.code }} - {{ course.title }}
+              </option>
+            } @empty {
+              <option [value]="14">CS101 - Introductory Programming</option>
+            }
+          </select>
+        </div>
+      </div>
+    </header>
 
-  }
+    <!-- LOADING / ERROR BANNERS -->
+    @if (store.isLoading()) {
+      <div class="banner loading-banner">
+        <div class="spinner-sm"></div>
+        <span>Fetching live student data from backend database for Course #{{ selectedCourseId() }}...</span>
+      </div>
+    }
+    @if (store.error()) {
+      <div class="banner error-banner">
+        <span>⚠️ {{ store.error() }}</span>
+      </div>
+    }
+
+    <!-- =====================================
+         DYNAMIC TAB PANELS
+    ====================================== -->
+    @switch (activeTab()) {
+      <!-- ---------------------------------
+           1. OVERVIEW TAB
+      ---------------------------------- -->
+      @case ('overview') {
+        <!-- WELCOME CARD -->
+        <section class="welcome-card">
+          <div>
+            <span class="welcome-label">INSTRUCTOR COMMAND CENTER</span>
+            <h2>Welcome back, {{ instructorName() }} 👋</h2>
+            <p>
+              Select an active course from the top bar to inspect live backend records, manage pending student enrollments, and publish student grades.
+            </p>
+          </div>
+          <div class="welcome-avatar">
+            {{ initials() }}
+          </div>
+        </section>
+
+        <!-- KPI STATS GRID -->
+        <section class="stats-grid">
+          <button type="button" class="stat-card" (click)="setTab('students')">
+            <div class="stat-icon total-icon">📚</div>
+            <div>
+              <span class="stat-label">Total Roster</span>
+              <strong>{{ totalCount() }}</strong>
+              <small>Enrolled students</small>
+            </div>
+          </button>
+
+          <button type="button" class="stat-card pending-card" (click)="setTab('students')">
+            <div class="stat-icon pending-icon">⏳</div>
+            <div>
+              <span class="stat-label">Pending Approval</span>
+              <strong>{{ pendingCount() }}</strong>
+              <small>Action required</small>
+            </div>
+          </button>
+
+          <button type="button" class="stat-card" (click)="setTab('students')">
+            <div class="stat-icon approved-icon">✓</div>
+            <div>
+              <span class="stat-label">Approved Students</span>
+              <strong>{{ approvedCount() }}</strong>
+              <small>Confirmed in roster</small>
+            </div>
+          </button>
+
+          <button type="button" class="stat-card" (click)="setTab('analytics')">
+            <div class="stat-icon chart-icon">📊</div>
+            <div>
+              <span class="stat-label">Analytics Engine</span>
+              <strong>Active</strong>
+              <small>Real-time telemetry</small>
+            </div>
+          </button>
+        </section>
+
+        <!-- QUICK ACTION MODULES -->
+        <section class="dashboard-section">
+          <div class="section-title">
+            <h3>Quick Dashboard Actions</h3>
+          </div>
+          <div class="action-grid">
+            <button type="button" class="action-card" (click)="setTab('students')">
+              <span class="action-icon">👥</span>
+              <div>
+                <h4>Manage Student Roster</h4>
+                <p>Review student records, approve pending requests, or decline enrollments.</p>
+              </div>
+              <span class="action-arrow">→</span>
+            </button>
+
+            <button type="button" class="action-card" (click)="setTab('grades')">
+              <span class="action-icon">📝</span>
+              <div>
+                <h4>Submit Student Grades</h4>
+                <p>Record scores directly to the backend database for enrolled students.</p>
+              </div>
+              <span class="action-arrow">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- PENDING APPROVALS ALERT BLOCK -->
+        @if (pendingCount() > 0) {
+          <section class="dashboard-section alert-section">
+            <div class="section-title">
+              <h3>⚠️ Pending Student Approvals ({{ pendingCount() }})</h3>
+            </div>
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Enrollment ID</th>
+                    <th>Student ID</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (item of pendingEnrollments(); track item.id) {
+                    <tr>
+                      <td>#{{ item.id }}</td>
+                      <td>Student #{{ item.studentId }}</td>
+                      <td><span class="badge badge-pending">Pending</span></td>
+                      <td>
+                        <button
+                          type="button"
+                          class="btn-approve"
+                          (click)="approveStudent(item.id)"
+                        >
+                          ✓ Approve Student
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+        }
+      }
+
+      <!-- ---------------------------------
+           2. STUDENT ENROLLMENTS TAB
+      ---------------------------------- -->
+      @case ('students') {
+        <section class="dashboard-section">
+          <div class="section-header-flex">
+            <div>
+              <h2>Student Roster & Enrollments</h2>
+              <p>Live database records for {{ selectedCourse() ? (selectedCourse()?.code + ' - ' + selectedCourse()?.title) : ('Course #' + selectedCourseId()) }}</p>
+            </div>
+            <div class="filter-pills">
+              <span class="pill active">All ({{ totalCount() }})</span>
+              <span class="pill pending-pill">Pending ({{ pendingCount() }})</span>
+              <span class="pill approved-pill">Approved ({{ approvedCount() }})</span>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Enrollment ID</th>
+                  <th>Student Details</th>
+                  <th>Course ID</th>
+                  <th>Status</th>
+                  <th>Database Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of store.entities(); track item.id) {
+                  <tr>
+                    <td><strong>#{{ item.id }}</strong></td>
+                    <td>
+                      <div class="student-cell">
+                        <div class="mini-avatar">S{{ item.studentId }}</div>
+                        <div>
+                          <strong>Student #{{ item.studentId }}</strong>
+                          <small>Registered candidate</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Course #{{ item.courseId }}</td>
+                    <td>
+                      @switch (item.status) {
+                        @case ('Approved') { <span class="badge badge-approved">✓ Approved</span> }
+                        @case ('Pending') { <span class="badge badge-pending">⏳ Pending</span> }
+                        @case ('Rejected') { <span class="badge badge-rejected">✕ Rejected</span> }
+                        @default { <span class="badge">{{ item.status }}</span> }
+                      }
+                    </td>
+                    <td>
+                      @if (item.status === 'Pending') {
+                        <button
+                          type="button"
+                          class="btn-approve"
+                          (click)="approveStudent(item.id)"
+                        >
+                          ✓ Approve
+                        </button>
+                      } @else {
+                        <span class="text-muted">No action required</span>
+                      }
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="5" class="empty-cell">
+                      <div class="empty-state">
+                        <span class="empty-icon">👥</span>
+                        <h3>No Student Enrollments Found</h3>
+                        <p>There are currently no student records in the backend database for this course.</p>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+
+      <!-- ---------------------------------
+           3. GRADE SUBMISSION TAB
+      ---------------------------------- -->
+      @case ('grades') {
+        <section class="dashboard-section">
+          <div class="form-container-card">
+            <div class="form-header">
+              <h2>Grade Submission Center</h2>
+              <p>Post official student scores to the database.</p>
+            </div>
+
+            @if (gradeSubmissionMessage(); as msg) {
+              <div class="submission-msg" [class.success]="msg.includes('✓')" [class.error]="msg.includes('❌')">
+                {{ msg }}
+              </div>
+            }
+
+            <form [formGroup]="gradeForm" (ngSubmit)="submitGrade()" class="grade-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="studentId">Student ID</label>
+                  <input
+                    id="studentId"
+                    type="number"
+                    formControlName="studentId"
+                    class="form-control"
+                    placeholder="Enter student ID"
+                  />
+                  @if (gradeForm.get('studentId')?.touched && gradeForm.get('studentId')?.invalid) {
+                    <small class="field-error">Valid Student ID is required.</small>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="courseId">Course ID</label>
+                  <input
+                    id="courseId"
+                    type="number"
+                    formControlName="courseId"
+                    class="form-control"
+                  />
+                  @if (gradeForm.get('courseId')?.touched && gradeForm.get('courseId')?.invalid) {
+                    <small class="field-error">Valid Course ID is required.</small>
+                  }
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="score">Final Score (0 - 100)</label>
+                <input
+                  id="score"
+                  type="number"
+                  formControlName="score"
+                  class="form-control"
+                  placeholder="e.g. 88"
+                />
+                @if (gradeForm.get('score')?.touched && gradeForm.get('score')?.invalid) {
+                  <small class="field-error">Score must be between 0 and 100.</small>
+                }
+              </div>
+
+              <div class="form-actions">
+                <button
+                  type="submit"
+                  class="btn-submit"
+                  [disabled]="isSubmittingGrade()"
+                >
+                  @if (isSubmittingGrade()) {
+                    <span>Saving to Database...</span>
+                  } @else {
+                    <span>Submit Score to Database</span>
+                  }
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      }
+
+      <!-- ---------------------------------
+           4. COURSE ANALYTICS TAB
+      ---------------------------------- -->
+      @case ('analytics') {
+        <section class="dashboard-section">
+          <h2>Real-Time Enrollment Telemetry</h2>
+          <p>Live interactive analytics for Course #{{ selectedCourseId() }}</p>
+
+          <div class="chart-box">
+            @defer (on viewport; prefetch on idle) {
+              <tms-analytics-chart [data]="store.entities()" />
+            } @placeholder {
+              <div class="skeleton-chart">Loading enrollment analytics engine...</div>
+            } @loading (minimum 500ms) {
+              <div class="spinner-chart">Initializing chart components...</div>
+            } @error {
+              <p class="chart-error">Failed to load chart engine. Please try again.</p>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- ---------------------------------
+           5. ASSESSMENTS TAB
+      ---------------------------------- -->
+      @case ('assessments') {
+        <!-- CREATE ASSESSMENT FORM -->
+        <section class="dashboard-section">
+          <div class="section-title">
+            <h2>Create New Assessment</h2>
+            <p>Publish an assessment for {{ selectedCourse()?.code ?? ('Course #' + selectedCourseId()) }}. Students will be able to view it from their dashboard.</p>
+          </div>
+
+          @if (assessmentSubmitStatus(); as status) {
+            <div class="submission-msg" [class.success]="!status.isError" [class.error]="status.isError">
+              {{ status.message }}
+            </div>
+          }
+
+          <form [formGroup]="assessmentForm" (ngSubmit)="createAssessment()" class="grade-form">
+            <div class="form-group">
+              <label for="assessTitle">Assessment Title</label>
+              <input
+                id="assessTitle"
+                type="text"
+                formControlName="title"
+                class="form-control"
+                placeholder="e.g. Midterm Exam – Week 6"
+              />
+              @if (assessmentForm.get('title')?.touched && assessmentForm.get('title')?.invalid) {
+                <small class="field-error">Title is required (min 3 characters).</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="assessDesc">Description</label>
+              <textarea
+                id="assessDesc"
+                formControlName="description"
+                class="form-control"
+                rows="3"
+                placeholder="Briefly describe topics covered, rules, or instructions."
+              ></textarea>
+              @if (assessmentForm.get('description')?.touched && assessmentForm.get('description')?.invalid) {
+                <small class="field-error">Description is required (min 5 characters).</small>
+              }
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="assessDuration">Duration (minutes)</label>
+                <input
+                  id="assessDuration"
+                  type="number"
+                  formControlName="durationMinutes"
+                  class="form-control"
+                  min="1"
+                  max="300"
+                />
+                @if (assessmentForm.get('durationMinutes')?.touched && assessmentForm.get('durationMinutes')?.invalid) {
+                  <small class="field-error">Duration must be between 1 and 300 minutes.</small>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="assessPassing">Passing Score (%)</label>
+                <input
+                  id="assessPassing"
+                  type="number"
+                  formControlName="passingScore"
+                  class="form-control"
+                  min="0"
+                  max="100"
+                />
+                @if (assessmentForm.get('passingScore')?.touched && assessmentForm.get('passingScore')?.invalid) {
+                  <small class="field-error">Passing score must be between 0 and 100.</small>
+                }
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="submit"
+                class="btn-submit"
+                [disabled]="isSubmittingAssessment() || assessmentForm.invalid"
+              >
+                @if (isSubmittingAssessment()) {
+                  <span>Publishing Assessment...</span>
+                } @else {
+                  <span>Publish Assessment</span>
+                }
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ASSESSMENTS TABLE -->
+        <section class="dashboard-section">
+          @if (assessmentStore.isLoading()) {
+            <div class="banner loading-banner">
+              <div class="spinner-sm"></div>
+              <span>Loading assessments...</span>
+            </div>
+          }
+          @if (assessmentStore.error()) {
+            <div class="banner error-banner">⚠️ {{ assessmentStore.error() }}</div>
+          }
+
+          <div class="section-header-flex">
+            <h3>All Published Assessments</h3>
+            <span class="pill active">{{ assessmentStore.entities().length }} total</span>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Duration</th>
+                  <th>Passing Score</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (a of assessmentStore.entities(); track a.id) {
+                  <tr>
+                    <td><strong>#{{ a.id }}</strong></td>
+                    <td>{{ a.title }}</td>
+                    <td class="desc-cell">{{ a.description }}</td>
+                    <td>{{ a.durationMinutes }} min</td>
+                    <td>{{ a.passingScore }}%</td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn-delete-sm"
+                        (click)="deleteAssessment(a.id)"
+                        aria-label="Delete assessment {{ a.title }}"
+                      >
+                        🗑️ Delete
+                      </button>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="6" class="empty-cell">
+                      <div class="empty-state">
+                        <span class="empty-icon">📋</span>
+                        <h3>No Assessments Yet</h3>
+                        <p>Use the form above to publish the first assessment for this course.</p>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+    }
+  </main>
 </div>

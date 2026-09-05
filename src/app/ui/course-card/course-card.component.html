@@ -25,7 +25,7 @@
 
   <button
     (click)="enrollClicked.emit(course())"
-    [disabled]="course().enrollmentCount >= course().maxCapacity">
-    Enroll
+    [disabled]="disabled() || course().enrollmentCount >= course().maxCapacity">
+    {{ disabled() ? 'Submitting request...' : 'Enroll' }}
   </button>
 </div>

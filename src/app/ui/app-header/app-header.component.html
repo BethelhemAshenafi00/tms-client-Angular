@@ -1,0 +1,35 @@
+<header class="app-header">
+  <div class="header-left">
+    <a routerLink="/dashboard" class="logo"> TMS </a>
+
+    @if (currentUser(); as user) {
+      <span class="role-badge">
+        {{ user.role }}
+      </span>
+    }
+  </div>
+
+  <nav class="navigation">
+    @if (currentUser()?.role === "Student") {
+      <a routerLink="/dashboard"> Dashboard </a>
+
+      <a routerLink="/enrollments"> My Enrollments </a>
+    }
+
+    @if (currentUser()?.role === "Instructor") {
+      <a routerLink="/instructor-dashboard"> Dashboard </a>
+
+      <a routerLink="/grade-submission"> Grades </a>
+    }
+
+    @if (currentUser()?.role === "Admin") {
+      <a routerLink="/admin"> Admin Dashboard </a>
+
+      <a routerLink="/admin/courses"> Courses </a>
+    }
+
+    <button type="button" class="logout-button" (click)="logout()">
+      Logout
+    </button>
+  </nav>
+</header>

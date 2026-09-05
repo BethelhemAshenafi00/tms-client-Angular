@@ -1,3 +1,23 @@
+.login-link {
+  margin-top: 20px;
+
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.login-link a {
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
 .register-page {
   min-height: 100vh;
   display: flex;
@@ -61,6 +81,23 @@
 .form-group input.ng-invalid.ng-touched,
 .form-group select.ng-invalid.ng-touched {
   border-color: #dc2626;
+}
+
+.account-type-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  color: #1e40af;
+  font-weight: 600;
+  font-size: 14px;
+
+  .badge-icon {
+    font-size: 16px;
+  }
 }
 
 .password-hint {

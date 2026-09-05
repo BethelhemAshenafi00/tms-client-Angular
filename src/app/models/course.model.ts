@@ -9,6 +9,16 @@ export interface Course {
   maxCapacity: number;
   enrollmentCount: number;
   status?: string;
+  instructorId?: number;
+  instructorName?: string;
+}
+
+export interface CreateCourseRequest {
+  code: string;
+  title: string;
+  maxCapacity: number;
+  instructorName?: string;
+  instructorId?: number;
 }
 
 /**

@@ -1,0 +1,546 @@
+<div class="dashboard-layout">
+  <!-- =====================================
+       SIDEBAR MENU
+  ====================================== -->
+  <aside class="sidebar">
+    <!-- BRAND -->
+    <div class="sidebar-brand">
+      <div class="brand-icon">A</div>
+      <div>
+        <h2>TMS</h2>
+        <span>Admin Control Hub</span>
+      </div>
+    </div>
+
+    <!-- LOGGED-IN ADMIN USER -->
+    <div class="sidebar-user">
+      <div class="user-avatar">
+        {{ initials() }}
+      </div>
+      <div class="user-info">
+        <strong>{{ adminName() }}</strong>
+        <span>Administrator</span>
+      </div>
+    </div>
+
+    <!-- NAVIGATION MENU -->
+    <nav class="sidebar-nav">
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeTab() === 'overview'"
+        (click)="setTab('overview')"
+      >
+        <span class="nav-icon">⌂</span>
+        <span>Overview</span>
+      </button>
+
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeTab() === 'users'"
+        (click)="setTab('users')"
+      >
+        <span class="nav-icon">👥</span>
+        <span>User & Instructor Hub</span>
+      </button>
+
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeTab() === 'courses'"
+        (click)="setTab('courses')"
+      >
+        <span class="nav-icon">📚</span>
+        <span>Course & Instructor Assign</span>
+      </button>
+
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeTab() === 'enrollments'"
+        (click)="setTab('enrollments')"
+      >
+        <span class="nav-icon">📋</span>
+        <span>Master Enrollments</span>
+        @if (pendingEnrollmentsCount() > 0) {
+          <span class="nav-badge">{{ pendingEnrollmentsCount() }}</span>
+        }
+      </button>
+    </nav>
+
+    <!-- SIDEBAR FOOTER -->
+    <div class="sidebar-footer">
+      <button type="button" class="logout-button" (click)="logout()">
+        <span class="nav-icon">↪</span>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================
+       MAIN PANEL CONTENT
+  ====================================== -->
+  <main class="main-content">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div>
+        <h1>
+          @switch (activeTab()) {
+            @case ('overview') { Administrative Dashboard }
+            @case ('users') { User & Instructor Management }
+            @case ('courses') { Course Creation & Instructor Assignment }
+            @case ('enrollments') { Master Enrollment Overseer }
+          }
+        </h1>
+        <p>Manage system users, register instructors, assign course instructors, and monitor platform health.</p>
+      </div>
+
+      <div class="topbar-status">
+        <span class="status-indicator">● System Active</span>
+      </div>
+    </header>
+
+    <!-- DYNAMIC TABS -->
+    @switch (activeTab()) {
+      <!-- ---------------------------------
+           1. OVERVIEW TAB
+      ---------------------------------- -->
+      @case ('overview') {
+        <!-- WELCOME CARD -->
+        <section class="welcome-card">
+          <div>
+            <span class="welcome-label">SYSTEM ADMINISTRATION</span>
+            <h2>Admin Control Center</h2>
+            <p>Welcome back, {{ adminName() }}. Public registration is restricted to students. Use this control panel to register instructors and assign them to courses.</p>
+          </div>
+          <div class="welcome-avatar">
+            {{ initials() }}
+          </div>
+        </section>
+
+        <!-- KPI METRICS GRID -->
+        <section class="stats-grid">
+          <div class="stat-card" (click)="setTab('courses')">
+            <div class="stat-icon courses-icon">📚</div>
+            <div>
+              <span class="stat-label">Total Courses</span>
+              <strong>{{ totalCoursesCount() }}</strong>
+              <small>Catalog offerings</small>
+            </div>
+          </div>
+
+          <div class="stat-card" (click)="setTab('users')">
+            <div class="stat-icon instructors-icon">👨‍🏫</div>
+            <div>
+              <span class="stat-label">Active Instructors</span>
+              <strong>{{ instructorsList().length }}</strong>
+              <small>Faculty members</small>
+            </div>
+          </div>
+
+          <div class="stat-card" (click)="setTab('users')">
+            <div class="stat-icon students-icon">🎓</div>
+            <div>
+              <span class="stat-label">Registered Students</span>
+              <strong>{{ studentsList().length }}</strong>
+              <small>Student candidates</small>
+            </div>
+          </div>
+
+          <div class="stat-card" (click)="setTab('enrollments')">
+            <div class="stat-icon pending-icon">⏳</div>
+            <div>
+              <span class="stat-label">Pending Approvals</span>
+              <strong>{{ pendingEnrollmentsCount() }}</strong>
+              <small>Awaiting review</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUICK ACTIONS GRID -->
+        <section class="dashboard-section">
+          <h3>Administrative Quick Actions</h3>
+          <div class="action-grid">
+            <button type="button" class="action-card" (click)="setTab('users')">
+              <span class="action-icon">👨‍🏫</span>
+              <div>
+                <h4>Register New Instructor</h4>
+                <p>Add faculty members and assign system permissions.</p>
+              </div>
+              <span class="action-arrow">→</span>
+            </button>
+
+            <button type="button" class="action-card" (click)="setTab('courses')">
+              <span class="action-icon">📚</span>
+              <div>
+                <h4>Create Course & Assign Instructor</h4>
+                <p>Publish new courses and link assigned instructors.</p>
+              </div>
+              <span class="action-arrow">→</span>
+            </button>
+
+            <button type="button" class="action-card" (click)="setTab('enrollments')">
+              <span class="action-icon">📋</span>
+              <div>
+                <h4>Master Roster Overseer</h4>
+                <p>Inspect all student course enrollment applications across terms.</p>
+              </div>
+              <span class="action-arrow">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- COURSE CATALOG SUMMARY TABLE -->
+        <section class="dashboard-section">
+          <div class="section-header-flex">
+            <h3>Active Course Offerings & Assigned Instructors</h3>
+            <button type="button" class="btn-primary-sm" (click)="setTab('courses')">+ Add New Course</button>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Course Code</th>
+                  <th>Title</th>
+                  <th>Capacity</th>
+                  <th>Assigned Instructor</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (course of courseStore.entities(); track course.id) {
+                  <tr>
+                    <td>#{{ course.id }}</td>
+                    <td><strong>{{ course.code }}</strong></td>
+                    <td>{{ course.title }}</td>
+                    <td>{{ course.enrollmentCount }} / {{ course.maxCapacity }} seats</td>
+                    <td>
+                      <span class="instructor-tag">
+                        👨‍🏫 {{ course.instructorName || 'Dr. Sarah Jenkins' }}
+                      </span>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="5" class="empty-cell">No courses currently available in the database.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+
+      <!-- ---------------------------------
+           2. USER & INSTRUCTOR MANAGEMENT TAB
+      ---------------------------------- -->
+      @case ('users') {
+        <section class="dashboard-section">
+          <div class="section-title">
+            <h2>User & Instructor Registration (Admin Only)</h2>
+            <p>Public registration is restricted to students only. Use this form to register Instructors or Admins.</p>
+          </div>
+
+          @if (userSubmitStatus(); as status) {
+            <div class="status-banner" [class.error]="status.isError" [class.success]="!status.isError">
+              {{ status.message }}
+            </div>
+          }
+
+          <form [formGroup]="userForm" (ngSubmit)="registerUserByAdmin()" class="admin-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regFirstName">First Name</label>
+                <input id="regFirstName" type="text" formControlName="firstName" class="form-control" placeholder="e.g. Sarah" />
+                @if (userForm.get('firstName')?.touched && userForm.get('firstName')?.invalid) {
+                  <small class="field-error">First Name is required (min 2 chars).</small>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="regLastName">Last Name</label>
+                <input id="regLastName" type="text" formControlName="lastName" class="form-control" placeholder="e.g. Jenkins" />
+                @if (userForm.get('lastName')?.touched && userForm.get('lastName')?.invalid) {
+                  <small class="field-error">Last Name is required (min 2 chars).</small>
+                }
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regEmail">Email Address</label>
+                <input id="regEmail" type="email" formControlName="email" class="form-control" placeholder="s.jenkins@tms.edu" />
+                @if (userForm.get('email')?.touched && userForm.get('email')?.invalid) {
+                  <small class="field-error">Valid Email is required.</small>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="regRole">Role</label>
+                <select id="regRole" formControlName="role" class="form-control">
+                  <option value="Instructor">Instructor (Faculty)</option>
+                  <option value="Admin">Administrator</option>
+                  <option value="Student">Student</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Initial Password</label>
+              <input id="regPassword" type="password" formControlName="password" class="form-control" />
+              <small class="field-hint">Must contain min 12 characters, uppercase, number, & special character.</small>
+            </div>
+
+            <button type="submit" class="btn-submit" [disabled]="isSubmittingUser() || userForm.invalid">
+              @if (isSubmittingUser()) {
+                Creating User Account...
+              } @else {
+                Register User / Instructor
+              }
+            </button>
+          </form>
+        </section>
+
+        <!-- SYSTEM USERS DIRECTORY -->
+        <section class="dashboard-section">
+          <h3>System User Directory</h3>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>System Role</th>
+                  <th>Registered Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (user of registeredUsers(); track user.id) {
+                  <tr>
+                    <td>#{{ user.id }}</td>
+                    <td><strong>{{ user.name }}</strong></td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                      @switch (user.role) {
+                        @case ('Instructor') { <span class="badge badge-instructor">👨‍🏫 Instructor</span> }
+                        @case ('Admin') { <span class="badge badge-admin">⚙️ Admin</span> }
+                        @case ('Student') { <span class="badge badge-student">🎓 Student</span> }
+                      }
+                    </td>
+                    <td>{{ user.registeredAt }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+
+      <!-- ---------------------------------
+           3. COURSE MANAGEMENT & INSTRUCTOR ASSIGNMENT TAB
+      ---------------------------------- -->
+      @case ('courses') {
+        <!-- CREATE COURSE FORM -->
+        <section class="dashboard-section">
+          <div class="section-title">
+            <h2>Create New Course & Assign Instructor</h2>
+            <p>Publish a course to the catalog and assign an instructor responsible for grading.</p>
+          </div>
+
+          @if (courseSubmitStatus(); as status) {
+            <div class="status-banner" [class.error]="status.isError" [class.success]="!status.isError">
+              {{ status.message }}
+            </div>
+          }
+
+          <form [formGroup]="courseForm" (ngSubmit)="createCourseByAdmin()" class="admin-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cCode">Course Code</label>
+                <input id="cCode" type="text" formControlName="code" class="form-control" placeholder="e.g. CS-101" />
+                @if (courseForm.get('code')?.touched && courseForm.get('code')?.invalid) {
+                  <small class="field-error">Course Code is required.</small>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="cTitle">Course Title</label>
+                <input id="cTitle" type="text" formControlName="title" class="form-control" placeholder="e.g. Web Development Fundamentals" />
+                @if (courseForm.get('title')?.touched && courseForm.get('title')?.invalid) {
+                  <small class="field-error">Course Title is required.</small>
+                }
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cCapacity">Max Capacity (Seats)</label>
+                <input id="cCapacity" type="number" formControlName="maxCapacity" class="form-control" />
+              </div>
+
+              <div class="form-group">
+                <label for="cInstructor">Assign Instructor</label>
+                <select id="cInstructor" formControlName="instructorName" class="form-control">
+                  @for (inst of instructorsList(); track inst.id) {
+                    <option [value]="inst.name">{{ inst.name }} ({{ inst.email }})</option>
+                  } @empty {
+                    <option value="Dr. Sarah Jenkins">Dr. Sarah Jenkins</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit" [disabled]="isSubmittingCourse() || courseForm.invalid">
+              @if (isSubmittingCourse()) {
+                Creating Course...
+              } @else {
+                Publish Course & Assign Instructor
+              }
+            </button>
+          </form>
+        </section>
+
+        <!-- COURSE ROSTER & INSTRUCTOR ASSIGNMENTS TABLE -->
+        <section class="dashboard-section">
+          <h3>Course Roster & Instructor Assignments</h3>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Course ID</th>
+                  <th>Code</th>
+                  <th>Title</th>
+                  <th>Enrolled / Seats</th>
+                  <th>Assigned Instructor</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (course of courseStore.entities(); track course.id) {
+                  <tr>
+                    <td><strong>#{{ course.id }}</strong></td>
+                    <td><span class="code-badge">{{ course.code }}</span></td>
+                    <td>{{ course.title }}</td>
+                    <td>{{ course.enrollmentCount }} / {{ course.maxCapacity }}</td>
+                    <td>
+                      @if (editingCourseId() === course.id) {
+                        <div class="assign-inline">
+                          <input
+                            #assignInput
+                            type="text"
+                            [value]="assignInstructorInput()"
+                            class="input-sm"
+                            placeholder="Instructor name..."
+                          />
+                          <button
+                            type="button"
+                            class="btn-save-sm"
+                            (click)="saveInstructorAssignment(course.id, assignInput.value)"
+                          >
+                            Save
+                          </button>
+                          <button
+                            type="button"
+                            class="btn-cancel-sm"
+                            (click)="cancelAssignInstructor()"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      } @else {
+                        <div class="instructor-display">
+                          <span>👨‍🏫 {{ course.instructorName || 'Dr. Sarah Jenkins' }}</span>
+                          <button
+                            type="button"
+                            class="btn-edit-sm"
+                            (click)="startAssignInstructor(course.id, course.instructorName)"
+                          >
+                            ✏️ Reassign
+                          </button>
+                        </div>
+                      }
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn-delete-sm"
+                        (click)="deleteCourse(course.id)"
+                      >
+                        🗑️ Delete
+                      </button>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="6" class="empty-cell">No courses currently registered.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+
+      <!-- ---------------------------------
+           4. MASTER ENROLLMENTS TAB
+      ---------------------------------- -->
+      @case ('enrollments') {
+        <section class="dashboard-section">
+          <h2>Master Enrollment Overseer</h2>
+          <p>Review and manage student course enrollment applications across all courses.</p>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Enrollment ID</th>
+                  <th>Student ID</th>
+                  <th>Course ID</th>
+                  <th>Status</th>
+                  <th>Admin Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of allEnrollmentsSorted(); track item.id) {
+                  <tr>
+                    <td><strong>#{{ item.id }}</strong></td>
+                    <td>Student #{{ item.studentId }}</td>
+                    <td>Course #{{ item.courseId }}</td>
+                    <td>
+                      @switch (item.status) {
+                        @case ('Approved') { <span class="badge badge-approved">✓ Approved</span> }
+                        @case ('Pending') { <span class="badge badge-pending">⏳ Pending</span> }
+                        @case ('Rejected') { <span class="badge badge-rejected">✕ Rejected</span> }
+                        @default { <span class="badge">{{ item.status }}</span> }
+                      }
+                    </td>
+                    <td>
+                      @if (item.status === 'Pending') {
+                        <button
+                          type="button"
+                          class="btn-approve"
+                          (click)="approveEnrollment(item.courseId, item.id)"
+                        >
+                          ✓ Approve Enrollment
+                        </button>
+                      } @else {
+                        <span class="text-muted">No action required</span>
+                      }
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="5" class="empty-cell">No student enrollments found.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+    }
+  </main>
+</div>

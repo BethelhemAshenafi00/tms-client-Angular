@@ -1,605 +1,930 @@
-// =========================================
-// STUDENT DASHBOARD
-// =========================================
+/* ================================
+DASHBOARD LAYOUT
+================================ */
 
-$primary: #2563eb;
-$primary-dark: #1d4ed8;
-$accent: #0ea5e9;
-
-$muted: #64748b;
-$text: #0f172a;
-$text-soft: #475569;
-
-$success: #16a34a;
-$success-light: #f0fdf4;
-
-$warning: #d97706;
-$warning-light: #fffbeb;
-
-$danger: #dc2626;
-$danger-light: #fef2f2;
-
-$surface: #ffffff;
-$background: #f8fafc;
-
-$border: #e2e8f0;
-
-$shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
-
-$shadow-hover: 0 15px 35px rgba(15, 23, 42, 0.1);
-
-$radius: 18px;
-
-// =========================================
-// PAGE
-// =========================================
-
-:host {
-  display: block;
-
+.dashboard-layout {
   min-height: 100vh;
-
-  padding: 2rem;
-
-  font-family:
-    Inter,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Arial,
-    sans-serif;
-
-  color: $text;
-
-  background:
-    radial-gradient(circle at 5% 5%, rgba(37, 99, 235, 0.06), transparent 28%),
-    radial-gradient(
-      circle at 95% 95%,
-      rgba(14, 165, 233, 0.06),
-      transparent 28%
-    ),
-    $background;
-}
-
-// =========================================
-// MAIN DASHBOARD
-// =========================================
-
-.dashboard {
-  width: min(100%, 1200px);
-
-  margin: 0 auto;
-}
-
-// =========================================
-// SECTION TITLE
-// =========================================
-
-.dashboard h2 {
+  background: #f5f7fb;
   display: flex;
+}
 
+/* ================================
+SIDEBAR
+================================ */
+
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #111827;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 100;
+}
+
+/* BRAND */
+
+.sidebar-brand {
+  height: 80px;
+  padding: 0 24px;
+  display: flex;
   align-items: center;
-
-  gap: 0.75rem;
-
-  margin: 2rem 0 1rem;
-
-  color: $text;
-
-  font-size: 1.25rem;
-
-  font-weight: 800;
-
-  letter-spacing: -0.02em;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.dashboard h2::after {
-  content: "";
-
-  flex: 1;
-
-  height: 1px;
-
-  background: linear-gradient(90deg, $border, transparent);
-}
-
-// =========================================
-// REUSABLE CARD
-// =========================================
-
-.card {
-  position: relative;
-
-  background: $surface;
-
-  border: 1px solid $border;
-
-  border-radius: $radius;
-
-  box-shadow: $shadow;
-
-  padding: 1.25rem;
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.card:hover {
-  border-color: #cbd5e1;
-
-  box-shadow: $shadow-hover;
-}
-
-// =========================================
-// DASHBOARD HEADER
-// =========================================
-
-.dashboard-header {
-  display: grid;
-
-  grid-template-columns:
-    minmax(260px, 1fr)
-    auto;
-
-  gap: 1rem;
-
-  align-items: stretch;
-}
-
-// =========================================
-// PROFILE CARD
-// =========================================
-
-.profile-card {
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #2563eb;
   display: flex;
-
-  align-items: center;
-
-  gap: 1rem;
-
-  min-height: 110px;
-}
-
-// =========================================
-// AVATAR
-// =========================================
-
-.profile-card .avatar {
-  display: flex;
-
   align-items: center;
   justify-content: center;
-
-  width: 58px;
-  height: 58px;
-
-  flex-shrink: 0;
-
-  border-radius: 16px;
-
-  color: #ffffff;
-
-  background: linear-gradient(135deg, $primary, $accent);
-
-  font-size: 1.1rem;
-
-  font-weight: 800;
-
-  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.22);
+  font-size: 20px;
+  font-weight: 700;
 }
 
-// =========================================
-// PROFILE INFO
-// =========================================
-
-.profile-info h1 {
+.sidebar-brand h2 {
   margin: 0;
-
-  color: $text;
-
-  font-size: 1.35rem;
-
-  font-weight: 800;
-
-  letter-spacing: -0.025em;
+  font-size: 20px;
 }
 
-.profile-info .subtitle {
-  margin: 0.35rem 0 0;
-
-  color: $muted;
-
-  font-size: 0.88rem;
+.sidebar-brand span {
+  font-size: 10px;
+  color: #9ca3af;
 }
 
-// =========================================
-// STAT CARDS
-// =========================================
+/* USER */
 
-.stats {
+.sidebar-user {
+  margin: 24px 16px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar,
+.top-avatar,
+.welcome-avatar {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  background: #2563eb;
+  font-size: 14px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.user-info strong {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-info span {
+  color: #9ca3af;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+/* ================================
+NAVIGATION
+================================ */
+
+.sidebar-nav {
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sidebar-nav a {
+  color: #9ca3af;
+  text-decoration: none;
+  padding: 13px 14px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.sidebar-nav a:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.sidebar-nav a.active {
+  color: white;
+  background: #2563eb;
+}
+
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.nav-badge {
+  margin-left: auto;
+  min-width: 21px;
+  height: 21px;
+  border-radius: 20px;
+  background: #ef4444;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+/* ================================
+SIDEBAR FOOTER
+================================ */
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logout-button {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  padding: 13px 14px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.logout-button:hover {
+  background: #dc2626;
+  color: white;
+}
+
+/* ================================
+MAIN CONTENT
+================================ */
+
+.main-content {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  padding: 30px 40px;
+}
+
+/* ================================
+TOP BAR
+================================ */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 26px;
+  color: #111827;
+}
+
+.topbar p {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-avatar {
+  width: 42px;
+  height: 42px;
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.topbar-user div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar-user strong {
+  font-size: 13px;
+  color: #111827;
+}
+
+.topbar-user span {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+/* ================================
+WELCOME
+================================ */
+
+.welcome-card {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-radius: 16px;
+  padding: 30px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.welcome-label,
+.action-label,
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.welcome-label {
+  opacity: 0.75;
+}
+
+.welcome-card h2 {
+  margin: 8px 0;
+  font-size: 25px;
+}
+
+.welcome-card p {
+  margin: 0;
+  opacity: 0.85;
+  font-size: 14px;
+}
+
+.welcome-avatar {
+  width: 70px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 22px;
+}
+
+/* ================================
+STATISTICS
+================================ */
+
+.stats-grid {
   display: grid;
-
-  grid-template-columns: repeat(3, minmax(145px, 1fr));
-
-  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
 }
-
-// =========================================
-// INDIVIDUAL STAT
-// =========================================
 
 .stat-card {
-  position: relative;
-
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 22px;
   display: flex;
+  align-items: center;
+  gap: 15px;
+}
 
-  flex-direction: column;
-
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
   justify-content: center;
-
-  min-width: 145px;
-
-  overflow: hidden;
+  font-weight: 700;
+  font-size: 18px;
 }
 
-// Accent line
-
-.stat-card::before {
-  content: "";
-
-  position: absolute;
-
-  top: 0;
-  left: 0;
-
-  width: 100%;
-
-  height: 3px;
-
-  background: linear-gradient(90deg, $primary, $accent);
+.credits-icon {
+  background: #dbeafe;
+  color: #2563eb;
 }
 
-// =========================================
-// STAT LABEL
-// =========================================
+.status-icon {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.enrollment-icon {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.stat-card > div:last-child {
+  display: flex;
+  flex-direction: column;
+}
 
 .stat-label {
-  color: $muted;
-
-  font-size: 0.72rem;
-
-  font-weight: 700;
-
-  text-transform: uppercase;
-
-  letter-spacing: 0.05em;
+  color: #6b7280;
+  font-size: 12px;
 }
 
-// =========================================
-// STAT VALUE
-// =========================================
-
-.stat-value {
-  margin-top: 0.35rem;
-
-  color: $primary;
-
-  font-size: 1.45rem;
-
-  line-height: 1.2;
-
-  font-weight: 800;
-
-  letter-spacing: -0.03em;
+.stat-card strong {
+  color: #111827;
+  font-size: 21px;
+  margin-top: 4px;
 }
 
-// =========================================
-// PENDING ENROLLMENTS
-// =========================================
-
-.stat-card.pending {
-  border-color: #fde68a;
-
-  background: linear-gradient(145deg, #ffffff, #fffbeb);
+.stat-card small {
+  color: #9ca3af;
+  font-size: 11px;
+  margin-top: 2px;
 }
-
-.stat-card.pending::before {
-  background: linear-gradient(90deg, #f59e0b, #fbbf24);
-}
-
-.stat-card.pending .stat-value {
-  color: $warning;
-}
-
-// =========================================
-// APPROVED / READY
-// =========================================
 
 .stat-card.ready {
-  border-color: #bbf7d0;
-
-  background: linear-gradient(145deg, #ffffff, #f0fdf4);
+  border-color: #86efac;
 }
 
-.stat-card.ready::before {
-  background: linear-gradient(90deg, #16a34a, #4ade80);
-}
+/* ================================
+QUICK ACTION
+================================ */
 
-.stat-card.ready .stat-value {
-  color: $success;
-}
-
-// =========================================
-// REGISTER CARD
-// =========================================
-
-.register-card {
+.quick-action {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 22px 25px;
   display: flex;
-
-  flex-direction: column;
-
-  justify-content: center;
-
-  gap: 0.75rem;
-
-  margin-top: 1rem;
-
-  background: linear-gradient(135deg, #ffffff, #f8fbff);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
 }
 
-.register-card p {
+.action-label {
+  color: #2563eb;
+}
+
+.quick-action h3 {
+  margin: 5px 0;
+  font-size: 17px;
+}
+
+.quick-action p {
   margin: 0;
-
-  color: $text-soft;
-
-  font-size: 0.85rem;
-
-  line-height: 1.5;
+  color: #6b7280;
+  font-size: 13px;
 }
 
-// =========================================
-// REGISTER BUTTON
-// =========================================
-
-.register-card button {
-  min-height: 44px;
-
-  padding: 0.7rem 1.2rem;
-
+.quick-action button {
   border: none;
-
-  border-radius: 11px;
-
-  color: #ffffff;
-
-  background: linear-gradient(135deg, $primary, $accent);
-
-  font-size: 0.85rem;
-
-  font-weight: 700;
-
+  background: #2563eb;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
   cursor: pointer;
-
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    filter 0.2s ease;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.register-card button:hover {
-  transform: translateY(-2px);
-
-  filter: brightness(1.04);
-
-  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+.quick-action button:hover {
+  background: #1d4ed8;
 }
 
-.register-card button:active {
-  transform: translateY(0);
+.quick-action button span {
+  opacity: 0.8;
+  margin-left: 5px;
 }
 
-// =========================================
-// COURSE GRID
-// =========================================
+/* ================================
+COURSES
+================================ */
 
-.grid {
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.section-label {
+  color: #2563eb;
+}
+
+.section-header h2 {
+  margin: 4px 0;
+  font-size: 21px;
+}
+
+.section-header p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.view-all {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* COURSE GRID */
+
+.course-grid {
   display: grid;
-
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
-// =========================================
-// STATE CARD
-// =========================================
+/* ================================
+STATES
+================================ */
 
 .state-card {
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  min-height: 140px;
-
-  padding: 2rem;
-
-  color: $muted;
-
-  background: $surface;
-
-  border: 1px solid $border;
-
-  border-radius: $radius;
-
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 40px;
   text-align: center;
-
-  font-size: 0.9rem;
 }
 
-// =========================================
-// LOADING
-// =========================================
-
-.state-card.spinner {
-  color: $primary;
-
-  background: linear-gradient(135deg, #ffffff, #f8fbff);
+.loading-state {
+  color: #6b7280;
 }
 
-// =========================================
-// ERROR
-// =========================================
-
-.state-card.error {
-  color: $danger;
-
-  background: $danger-light;
-
-  border-color: #fecaca;
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  animation: spin 0.8s linear infinite;
 }
 
-// =========================================
-// EMPTY STATE
-// =========================================
-
-.empty-state {
-  grid-column: 1 / -1;
-
-  min-height: 180px;
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-// =========================================
-// ENROLLMENT SELECTION
-// =========================================
+.error-state {
+  color: #dc2626;
+}
+
+.error-state p {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.empty-icon {
+  font-size: 35px;
+}
+
+.empty-state h3 {
+  margin: 10px 0 5px;
+}
+
+.empty-state p {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* ================================
+SELECTION
+================================ */
 
 .selection-hint {
+  margin-top: 25px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 15px 18px;
+  border-radius: 10px;
   display: flex;
-
   align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
 
-  gap: 0.5rem;
-
-  margin-top: 1.25rem;
-
-  padding: 1rem 1.15rem;
-
-  color: $text-soft;
-
-  background: #f0f9ff;
-
-  border: 1px solid #bae6fd;
-
-  border-radius: 13px;
-
-  font-size: 0.85rem;
-
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.05);
+.selection-hint span {
+  color: #6b7280;
 }
 
 .selection-hint strong {
-  color: $primary;
-
-  font-weight: 800;
+  color: #1d4ed8;
 }
 
-// =========================================
-// RESPONSIVE — TABLET
-// =========================================
-
-@media (max-width: 1000px) {
-  .dashboard-header {
-    grid-template-columns: 1fr;
-  }
-
-  .stats {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .register-card {
-    margin-top: 0;
-  }
+.selection-hint small {
+  color: #6b7280;
 }
 
-// =========================================
-// RESPONSIVE — MOBILE
-// =========================================
+/* ================================
+RESPONSIVE
+================================ */
 
-@media (max-width: 700px) {
-  :host {
-    padding: 1rem;
-  }
+.enrollment-feedback,
+.enrollment-banner {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid #86efac;
+  border-radius: 0.75rem;
+  background: #f0fdf4;
+  color: #166534;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
 
-  .dashboard-header {
-    gap: 0.75rem;
-  }
-
-  .profile-card {
-    min-height: auto;
-
-    padding: 1rem;
-  }
-
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 0.75rem;
-  }
-
-  .stat-card {
-    min-width: 0;
-
-    padding: 1rem;
-  }
-
-  .stat-value {
+  .banner-icon {
     font-size: 1.25rem;
   }
 
-  .grid {
+  .banner-text {
+    strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+    p {
+      margin: 0;
+      font-size: 0.875rem;
+    }
+  }
+
+  &.error {
+    border-color: #fca5a5;
+    background: #fef2f2;
+    color: #b91c1c;
+  }
+}
+
+@media (max-width: 1100px) {
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-grid {
     grid-template-columns: 1fr;
   }
 }
 
-// =========================================
-// SMALL MOBILE
-// =========================================
-
-@media (max-width: 450px) {
-  .profile-card {
-    align-items: flex-start;
+@media (max-width: 768px) {
+  .sidebar {
+    width: 72px;
   }
 
-  .profile-card .avatar {
-    width: 48px;
-    height: 48px;
-
-    border-radius: 13px;
+  .sidebar-brand {
+    justify-content: center;
+    padding: 0;
   }
 
-  .profile-info h1 {
-    font-size: 1.1rem;
+  .sidebar-brand div:last-child,
+  .sidebar-user .user-info,
+  .sidebar-nav a span:not(.nav-icon),
+  .logout-button span:not(.nav-icon) {
+    display: none;
   }
 
-  .profile-info .subtitle {
-    font-size: 0.78rem;
+  .sidebar-user {
+    justify-content: center;
+    margin: 20px 8px;
+    padding: 10px 5px;
   }
 
-  .stats {
+  .sidebar-nav {
+    padding: 0 8px;
+  }
+
+  .sidebar-nav a,
+  .logout-button {
+    justify-content: center;
+    padding: 13px 5px;
+  }
+
+  .nav-badge {
+    position: absolute;
+    margin-left: 28px;
+    margin-top: -25px;
+  }
+
+  .main-content {
+    margin-left: 72px;
+    width: calc(100% - 72px);
+    padding: 22px;
+  }
+
+  .topbar-user {
+    display: none;
+  }
+
+  .welcome-card {
+    padding: 22px;
+  }
+
+  .course-grid {
     grid-template-columns: 1fr;
   }
 
-  .stat-card {
-    min-height: 90px;
+  .quick-action {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
   }
 
-  .dashboard h2 {
-    font-size: 1.1rem;
+  .section-header {
+    align-items: flex-start;
+    gap: 10px;
   }
+}
+
+/* ================================
+ASSESSMENTS PANEL
+================================ */
+
+.assessments-section {
+  margin-bottom: 35px;
+}
+
+.assess-course-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+
+  label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #374151;
+  }
+
+  .assess-select {
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    font-size: 14px;
+    color: #111827;
+    outline: none;
+    min-width: 240px;
+
+    &:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+  }
+}
+
+.assess-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.assess-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  &:hover { border-color: #93c5fd; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08); }
+
+  .assess-info {
+    flex: 1;
+
+    h4 { margin: 0 0 5px; font-size: 16px; color: #111827; }
+    p  { margin: 0 0 8px; font-size: 13px; color: #6b7280; }
+  }
+
+  .assess-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 600;
+  }
+
+  .btn-take {
+    padding: 10px 18px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) { background: #1d4ed8; }
+    &:disabled { opacity: 0.6; cursor: not-allowed; }
+  }
+}
+
+/* Assessment form */
+
+.assess-form-wrap {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.assess-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+
+  h3 { margin: 0 0 5px; font-size: 18px; color: #111827; }
+  p  { margin: 0 0 6px; font-size: 13px; color: #6b7280; }
+
+  .assess-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2563eb;
+    background: #dbeafe;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+}
+
+.assess-error {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.assess-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.assess-question {
+  padding: 16px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+
+  .q-text {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #111827;
+    line-height: 1.5;
+  }
+
+  .q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .q-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #374151;
+      cursor: pointer;
+
+      input[type="radio"] { accent-color: #2563eb; }
+    }
+  }
+
+  .q-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 13px;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+
+    &:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+  }
+
+  .field-error {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #dc2626;
+  }
+}
+
+.btn-submit-assess {
+  padding: 12px 24px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: flex-start;
+
+  &:hover:not(:disabled) { background: #1d4ed8; }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+/* Result card */
+
+.assess-result {
+  background: #fff;
+  border: 2px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 36px;
+  text-align: center;
+  margin-top: 12px;
+
+  &.passed { border-color: #86efac; background: #f0fdf4; }
+  &.failed  { border-color: #fca5a5; background: #fef2f2; }
+
+  .result-icon { font-size: 42px; margin-bottom: 12px; }
+
+  h3 { margin: 0 0 10px; font-size: 22px; color: #111827; }
+
+  .result-score {
+    font-size: 16px;
+    color: #374151;
+    margin-bottom: 10px;
+
+    strong { font-size: 20px; color: #111827; }
+  }
+
+  .result-feedback {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 20px;
+  }
+
+  .btn-retry {
+    padding: 10px 20px;
+    background: #111827;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover { background: #1f2937; }
+  }
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.assess-badge-sm {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #dbeafe;
+  color: #1d4ed8;
+  white-space: nowrap;
+  flex-shrink: 0;
 }

@@ -14,11 +14,15 @@ export class EnrollmentService {
   // CREATE
   create(
     courseId: number,
-    request: { studentId: number },
+    request: { studentId: number; courseId?: number },
   ): Observable<Enrollment> {
+    const payload = {
+      studentId: request.studentId > 0 ? request.studentId : 1,
+      courseId: courseId,
+    };
     return this.http.post<Enrollment>(
       `${this.baseUrl}/courses/${courseId}/enrollments`,
-      request,
+      payload,
     );
   }
 

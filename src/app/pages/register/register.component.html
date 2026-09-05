@@ -130,13 +130,11 @@
       <!-- ROLE -->
 
       <div class="form-group">
-        <label for="role"> Role </label>
-
-        <select id="role" formControlName="role">
-          <option value="Student">Student</option>
-
-          <option value="Instructor">Instructor</option>
-        </select>
+        <label> Account Type </label>
+        <div class="account-type-badge">
+          <span class="badge-icon">🎓</span>
+          <span>Student Account</span>
+        </div>
       </div>
 
       <!-- SUBMIT -->
@@ -148,6 +146,11 @@
           Create Account
         }
       </button>
+      <div class="login-link">
+        <span>Already have an account?</span>
+
+        <a routerLink="/login"> Login </a>
+      </div>
     </form>
   </div>
 </div>

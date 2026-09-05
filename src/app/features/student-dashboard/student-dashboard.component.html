@@ -1,65 +1,417 @@
-<div class="dashboard">
-  <header class="dashboard-header">
-    <div class="card profile-card">
-      <div class="avatar">{{ initials() }}</div>
-      <div class="profile-info">
-        <h1>Welcome, {{ studentName() }}</h1>
-        <p class="subtitle">Manage your enrollments and track progress</p>
+<div class="dashboard-layout">
+  <!-- =====================================
+       SIDEBAR
+  ====================================== -->
+
+  <aside class="sidebar">
+    <!-- BRAND -->
+    <div class="sidebar-brand">
+      <div class="brand-icon">T</div>
+
+      <div>
+        <h2>TMS</h2>
+        <span>Training Management</span>
       </div>
     </div>
 
-    <div class="stats">
-      <div class="card stat-card">
-        <span class="stat-label">Credits Earned</span>
-        <span class="stat-value">{{ earnedCredits() }}</span>
+    <!-- LOGGED-IN USER -->
+
+    <div class="sidebar-user">
+      <div class="user-avatar">
+        {{ initials() }}
       </div>
-      <div class="card stat-card" [class.ready]="graduationStatus() === 'Eligible for Graduation'">
-        <span class="stat-label">Graduation Status</span>
-        <span class="stat-value">{{ graduationStatus() }}</span>
+
+      <div class="user-info">
+        <strong>
+          {{ studentName() }}
+        </strong>
+
+        <span> Student </span>
       </div>
     </div>
-    <div class="card stat-card">
-  <span class="stat-label">Pending Enrollments</span>
-  <span class="stat-value">{{ pendingCount() }}</span>
-</div>
-    <div class="card register-card">
-      <p>Add 3 more credits to your record.</p>
-      <button (click)="registerForClass()">
-        Register for a Class (+3 credits)
+
+    <!-- NAVIGATION -->
+
+    <nav class="sidebar-nav">
+      <!-- DASHBOARD -->
+
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <span class="nav-icon"> ⌂ </span>
+
+        <span> Dashboard </span>
+      </a>
+
+      <!-- ENROLL -->
+
+      <a routerLink="/enroll">
+        <span class="nav-icon"> ＋ </span>
+
+        <span> Enroll in Course </span>
+      </a>
+
+      <!-- COURSE CATALOG -->
+
+      <a
+        href="javascript:void(0)"
+        (click)="showCourses()"
+        [class.active]="showCourseCatalog()"
+      >
+        <span class="nav-icon"> 📚 </span>
+
+        <span> Course Catalog </span>
+      </a>
+
+      <!-- ASSESSMENTS -->
+
+      <a
+        href="javascript:void(0)"
+        (click)="showAssessments()"
+        [class.active]="showAssessmentsPanel()"
+      >
+        <span class="nav-icon"> 📝 </span>
+
+        <span> Take Assessment </span>
+      </a>
+
+      <!-- MY ENROLLMENTS
+
+      <a routerLink="/enrollments">
+        <span class="nav-icon"> ▣ </span>
+
+        <span> My Enrollments </span>
+
+        @if (pendingCount() > 0) {
+          <span class="nav-badge">
+            {{ pendingCount() }}
+          </span>
+        }
+      </a> -->
+    </nav>
+
+    <!-- SIDEBAR FOOTER -->
+
+    <div class="sidebar-footer">
+      <button type="button" class="logout-button" (click)="logout()">
+        <span class="nav-icon"> ↪ </span>
+
+        <span> Logout </span>
       </button>
     </div>
-  </header>
+  </aside>
 
-  <h2>Course Catalog</h2>
+  <!-- =====================================
+       MAIN CONTENT
+  ====================================== -->
 
-  @if (coursesResource.isLoading()) {
-    <div class="card state-card spinner">Fetching courses from the server...</div>
-  } @else if (coursesResource.error()) {
-    <div class="card state-card error">
-      Could not load courses. Make sure your .NET API is running.
-    </div>
-  } @else {
-    <div class="grid">
-      @for (course of coursesResource.value()!; track course.id) {
-        <tms-course-card
-          [course]="course"
-          (enrollClicked)="handleEnroll($event)"
-        />
-      } @empty {
-        <div class="card state-card empty-state">
-          <p>No courses are available this term.</p>
+  <main class="main-content">
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+      <div>
+        <h1>Student Dashboard</h1>
+
+        <p>Manage your courses and academic progress.</p>
+      </div>
+
+      <div class="topbar-user">
+        <div class="top-avatar">
+          {{ initials() }}
         </div>
-      }
-    </div>
-  }
 
-  @if (selectedCourse(); as picked) {
-    <p class="selection-hint" role="status">
-      Last enrollment request:
-      <strong>
-        {{ picked.title }}
-      </strong>
-      ({{ picked.code }})
-    </p>
-  }
+        <div>
+          <strong>
+            {{ studentName() }}
+          </strong>
+
+          <span> Student </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================
+         WELCOME CARD
+    ====================================== -->
+
+    <section class="welcome-card">
+      <div>
+        <span class="welcome-label"> WELCOME BACK </span>
+
+        <h2>Hello, {{ studentName() }} 👋</h2>
+
+        <p>
+          Continue your learning journey and keep track of your academic
+          progress.
+        </p>
+      </div>
+
+      <div class="welcome-avatar">
+        {{ initials() }}
+      </div>
+    </section>
+
+    <!-- =====================================
+         STATISTICS
+    ====================================== -->
+
+    <section class="stats-grid">
+      <!-- CREDITS -->
+
+      <div class="stat-card">
+        <div class="stat-icon credits-icon">★</div>
+
+        <div>
+          <span class="stat-label"> Credits Earned </span>
+
+          <strong>
+            {{ earnedCredits() }}
+          </strong>
+
+          <small> Academic credits </small>
+        </div>
+      </div>
+
+      <!-- GRADUATION -->
+
+      <div
+        class="stat-card"
+        [class.ready]="graduationStatus() === 'Eligible for Graduation'"
+      >
+        <div class="stat-icon status-icon">✓</div>
+
+        <div>
+          <span class="stat-label"> Graduation Status </span>
+
+          <strong>
+            {{ graduationStatus() }}
+          </strong>
+
+          <small> Academic progress </small>
+        </div>
+      </div>
+
+      <!-- PENDING -->
+
+      <div class="stat-card">
+        <div class="stat-icon enrollment-icon">!</div>
+
+        <div>
+          <span class="stat-label"> Pending Enrollments </span>
+
+          <strong>
+            {{ pendingCount() }}
+          </strong>
+
+          <small> Awaiting approval </small>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         QUICK ACTION
+    ====================================== -->
+
+    <section class="quick-action">
+      <div>
+        <span class="action-label"> QUICK ACTION </span>
+
+        <h3>Ready for another course?</h3>
+
+        <p>Register for a class and add 3 credits to your academic record.</p>
+      </div>
+
+      <button type="button" (click)="registerForClass()">
+        Register for a Class
+
+        <span> +3 credits </span>
+      </button>
+    </section>
+
+    <!-- =====================================
+         COURSE CATALOG
+         HIDDEN UNTIL CLICKED
+    ====================================== -->
+
+    @if (showCourseCatalog()) {
+      <section id="course-catalog" class="courses-section">
+        <!-- SECTION HEADER -->
+
+        <div class="section-header">
+          <div>
+            <span class="section-label"> LEARNING </span>
+
+            <h2>Course Catalog</h2>
+
+            <p>Explore available courses for this term.</p>
+          </div>
+
+          <!-- HIDE COURSES -->
+
+          <button type="button" class="view-all" (click)="hideCourses()">
+            Hide courses ↑
+          </button>
+        </div>
+
+        <!-- LOADING -->
+
+        @if (coursesResource.isLoading()) {
+          <div class="state-card loading-state">
+            <div class="spinner"></div>
+
+            <p>Fetching courses from the server...</p>
+          </div>
+        }
+
+        <!-- ERROR -->
+
+        @else if (coursesResource.error()) {
+          <div class="state-card error-state">
+            <strong> Unable to load courses </strong>
+
+            <p>Make sure your .NET API is running and try again.</p>
+          </div>
+        }
+
+        <!-- COURSES -->
+
+        @else {
+          <div class="course-grid">
+            @for (course of coursesResource.value()!; track course.id) {
+              <tms-course-card
+                [course]="course"
+                [disabled]="isEnrolling()"
+                (enrollClicked)="handleEnroll($event)"
+              />
+            }
+
+            <!-- EMPTY -->
+
+            @empty {
+              <div class="state-card empty-state">
+                <div class="empty-icon">📚</div>
+
+                <h3>No courses available</h3>
+
+                <p>There are no courses available this term.</p>
+              </div>
+            }
+          </div>
+        }
+      </section>
+    }
+
+    <!-- =====================================
+         ASSESSMENTS PANEL
+         GET /api/Assessment — read-only list
+    ====================================== -->
+
+    @if (showAssessmentsPanel()) {
+      <section id="assessments-panel" class="assessments-section">
+
+        <div class="section-header">
+          <div>
+            <span class="section-label">ACADEMICS</span>
+            <h2>Assessments</h2>
+            <p>View all assessments published by your instructors.</p>
+          </div>
+          <button type="button" class="view-all" (click)="hideAssessments()">
+            Hide ↑
+          </button>
+        </div>
+
+        <!-- LOADING -->
+        @if (assessmentStore.isLoading()) {
+          <div class="state-card loading-state">
+            <div class="spinner"></div>
+            <p>Loading assessments...</p>
+          </div>
+        }
+
+        <!-- ERROR -->
+        @else if (assessmentStore.error()) {
+          <div class="state-card error-state">
+            <strong>Could not load assessments</strong>
+            <p>{{ assessmentStore.error() }}</p>
+          </div>
+        }
+
+        <!-- LIST -->
+        @else {
+          <div class="assess-list">
+            @for (a of assessmentStore.entities(); track a.id) {
+              <div class="assess-card">
+                <div class="assess-info">
+                  <h4>{{ a.title }}</h4>
+                  <p>{{ a.description }}</p>
+                  <div class="assess-meta">
+                    <span>📚 Course #{{ a.courseId }}</span>
+                    <span>⏱ {{ a.durationMinutes }} min</span>
+                    <span>🎯 Pass: {{ a.passingScore }}%</span>
+                  </div>
+                </div>
+                <span class="assess-badge-sm">Published</span>
+              </div>
+            } @empty {
+              <div class="state-card empty-state">
+                <div class="empty-icon">📋</div>
+                <h3>No assessments available</h3>
+                <p>Your instructors have not published any assessments yet.</p>
+              </div>
+            }
+          </div>
+        }
+
+      </section>
+    }
+
+    <!-- =====================================
+         ENROLLMENT FEEDBACK
+    ====================================== -->
+
+    @if (enrollmentMessage(); as message) {
+      <div
+        class="enrollment-banner"
+        [class.success]="enrollmentMessageType() === 'success'"
+        [class.error]="enrollmentMessageType() === 'error'"
+        role="status"
+      >
+        @if (enrollmentMessageType() === 'success') {
+          <span class="banner-icon">✓</span>
+        } @else {
+          <span class="banner-icon">⚠️</span>
+        }
+        <div class="banner-text">
+          <strong>
+            @if (enrollmentMessageType() === 'success') {
+              Enrollment Request Submitted
+            } @else {
+              Enrollment Failed
+            }
+          </strong>
+          <p>{{ message }}</p>
+        </div>
+      </div>
+    }
+
+    <!-- =====================================
+         LAST SELECTION
+    ====================================== -->
+
+    @if (selectedCourse(); as picked) {
+      <div class="selection-hint">
+        <span> Last enrollment request </span>
+
+        <strong>
+          {{ picked.title }}
+        </strong>
+
+        <small>
+          {{ picked.code }}
+        </small>
+      </div>
+    }
+  </main>
 </div>
